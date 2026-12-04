@@ -1,13 +1,14 @@
-task,dataset,model,split,metric,value
-classification,Chest CT-Scan Images,EfficientNet-B0,test(630),accuracy,0.8317
-classification,Chest CT-Scan Images,EfficientNet-B0,test(630),macro_f1,0.8412
-classification,Chest CT-Scan Images,Swin-Tiny,test(630),accuracy,0.9238
-classification,Chest CT-Scan Images,Swin-Tiny,test(630),macro_f1,0.9358
-segmentation,LIDC-IDRI subsets,UNet 3+ 3D,val ep30,dsc,0.3241
-segmentation,LIDC-IDRI subsets,UNet 3+ 3D,val ep30,iou,0.2117
-segmentation,LIDC-IDRI subsets,UNet 3+ 3D,val ep30,sensitivity,0.5127
-segmentation,LIDC-IDRI subsets,UNet 3+ 3D,val ep30,precision,0.4614
-segmentation,LIDC-IDRI subsets,nnU-Net v2 3d_fullres fold0,val ep30,dsc,0.4825
-segmentation,LIDC-IDRI subsets,nnU-Net v2 3d_fullres fold0,val ep30,iou,0.2991
-segmentation,LIDC-IDRI subsets,UNet 3+ 3D,test (до исправления вывода),dsc@0.5,0.0000
-segmentation,LIDC-IDRI subsets,UNet 3+ 3D,test (до исправления вывода),dsc@0.15,0.0006
+stage,condition,model,metric,value,ci_lo,ci_hi,n
+segmentation,before fix,ensemble+TTA,DSC,0.458,0.418,0.492,390
+segmentation,after fix,3D UNet,DSC,0.692,0.673,0.709,390
+segmentation,after fix,UNet3+,DSC,0.697,0.677,0.715,390
+segmentation,after fix,ensemble+TTA,DSC,0.696,0.678,0.714,390
+segmentation,after fix,ensemble+TTA,lesion_recall,0.977,,,390
+detection,after fix,3D UNet 2mm,sens@2FP (R>=3),0.759,,,203
+detection,after fix,3D UNet 2mm,sens@2FP (all),0.551,,,390
+malignancy,after fix,EfficientNet-B0,AUC,0.884,0.827,0.936,168
+attributes,after fix,EfficientNet-B0,AUC calcification,0.953,0.899,0.995,390
+attributes,after fix,EfficientNet-B0,AUC spiculation,0.732,0.604,0.853,390
+e2e,after fix,pipeline,sens@10cand (R>=3),0.776,,,201
+e2e,after fix,pipeline,DSC found,0.718,,,156
+e2e,after fix,pipeline,AUC found,0.877,,,108
