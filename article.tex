@@ -52,7 +52,7 @@
 
 Базой сегментации остаётся свёрточная нейронная сеть семейства U-Net~\cite{unet} и её объёмное обобщение~\cite{unet3d}; сегментационная нейронная сеть UNet~3+ с полномасштабными связями~\cite{huang} описана для двумерных данных, поэтому трёхмерный вариант реализован самостоятельно. Автонастраиваемая сегментационная нейронная сеть nnU-Net~\cite{isensee} и критика сравнений архитектур~\cite{isensee2} показывают, что различия результатов часто определяются протоколом, а не сетью; это учтено в постановке эксперимента. Классификация опирается на перенос обучения свёрточной нейронной сети EfficientNet-B0~\cite{tan} и температурную калибровку~\cite{guo}; статистика: бутстреп~\cite{efron} и парный критерий знаковых рангов для связанных выборок~\cite{wilcoxon}.
 
-В работах НИТУ «МИСИС» показано, что тщательная предобработка данных и выбор функции потерь (например, при сегментации сетью DUCK-Net~\cite{isachenko} или зубов на микротомографии~\cite{semenov}), а также корректный подбор гиперпараметров распределённого обучения~\cite{blinov} дают прирост качества, сопоставимый со сменой архитектуры. Это обосновывает необходимость единого строгого протокола обучения и валидации для всех этапов предлагаемого каскада.
+В работах НИТУ «МИСИС» показано, что тщательная предобработка данных и выбор функции потерь (например, при сегментации нейронной сетью DUCK-Net~\cite{isachenko} или зубов на микротомографии~\cite{semenov}), а также корректный подбор гиперпараметров распределённого обучения~\cite{blinov} дают прирост качества, сопоставимый со сменой архитектуры. Это обосновывает необходимость единого строгого протокола обучения и валидации для всех этапов предлагаемого каскада.
 
 \section{Постановка задачи}\label{sec:task}
 Дан КТ-том после приведения к изотропному вокселю и нормировки интенсивностей. Требуется: найти центры подозрительных образований с ограничением на среднее число ложных кандидатов (не более двух на исследование); для каждого кандидата построить маску узла в вырезке; оценить вероятность злокачественности по консенсусу экспертов. Качество сегментации измеряется коэффициентом Дайса
@@ -216,11 +216,11 @@ L_{FT} = \left(1 - \frac{TP + \varepsilon}{TP + \alpha\,FP + \beta\,FN + \vareps
 \toprule
 Показатель & Значение & Ложных на скан\\
 \midrule
-Чувствительность, 5 кандидатов                              & 0,746 & 1,41\\
-Чувствительность, 10 кандидатов                             & 0,776 & 1,62\\
-Чувствительность по всем узлам, 10 кандидатов               & 0,562 & ---\\
-Коэффициент Дайса найденных узлов                           & 0,718 & ---\\
-площадь под операционной характеристикой классификации на найденных узлах                & 0,877 & ---\\
+Чувствительность, 5 кандидатов                                                & 0,746 & 1,41\\
+Чувствительность, 10 кандидатов                                               & 0,776 & 1,62\\
+Чувствительность по всем узлам, 10 кандидатов                                 & 0,562 & ---\\
+Коэффициент Дайса найденных узлов                                             & 0,718 & ---\\
+Площадь под операционной характеристикой классификации на найденных узлах     & 0,877 & ---\\
 \bottomrule
 \end{tabular}}
 \label{tab:e2e}
@@ -248,7 +248,7 @@ L_{FT} = \left(1 - \frac{TP + \varepsilon}{TP + \alpha\,FP + \beta\,FN + \vareps
 
 \bibitem{repo} Иванова, Д. С. Программная реализация каскадной системы анализа КТ лёгких // GitHub : [сайт]. — URL: https://github.com/DARIMAYA/misis-article-lung-ct (дата обращения: 11.11.2026).
 
-\bibitem{lidcdata} LIDC-IDRI: Lung Image Database Consortium and Image Database Resource Initiative // The Cancer Imaging Archive : [сайт]. — URL: https://www.cancerimagingarchive.net/collection/lidc-idri/ (дата обращения: 21.12.2026).
+\bibitem{lidcdata} LIDC-IDRI: Lung Image Database Consortium and Image Database Resource Initiative // The Cancer Imaging Archive : [сайт]. — URL: https://www.cancerimagingarchive.net/collection/lidc-idri/ (дата обращения: 04.09.2026).
 
 \bibitem{setio} Setio, A. A. A. Validation, comparison, and combination of algorithms for automatic detection of pulmonary nodules in computed tomography images: the LUNA16 challenge / A. A. A. Setio, A. Traverso, T. de Bel [et al.] // Medical Image Analysis. --- 2017. --- Vol. 42. --- P. 1--13. --- DOI: 10.1016/j.media.2017.06.015.
 
@@ -282,7 +282,7 @@ L_{FT} = \left(1 - \frac{TP + \varepsilon}{TP + \alpha\,FP + \beta\,FN + \vareps
 
 \bibitem{idc} Fedorov, A. NCI Imaging Data Commons / A. Fedorov, W. J. R. Longabaugh, D. Pot [et al.] // Cancer Research. --- 2021. --- Vol. 81, № 16. --- P. 4188--4193. --- DOI: 10.1158/0008-5472.CAN-21-0950.
 
-\bibitem{timm} Wightman, R. PyTorch Image Models (timm), версия 1.0 // GitHub : [сайт]. — URL: https://github.com/huggingface/pytorch-image-models (дата обращения: 21.12.2026).
+\bibitem{timm} Wightman, R. PyTorch Image Models (timm), версия 1.0 // GitHub : [сайт]. — URL: https://github.com/huggingface/pytorch-image-models (дата обращения: 11.11.2026).
 
 \end{thebibliography}
 
