@@ -66,11 +66,11 @@ LaTeX-статья в формате сборника НИТУ «МИСИС» (X
 
 Подготовлены автором на основе LIDC-IDRI:
 
-- [bank_part1](ССЫЛКА): первая часть банка
-- [bank_part2](ССЫЛКА): вторая часть банка
-- [bank_fix](ССЫЛКА): исправление порядка срезов, заменяет совпадающие исследования
-- [lung_weights](ССЫЛКА): веса обученных моделей
-- [e2e_gt](ССЫЛКА): эталон для сквозной проверки
+- [bank_part1](https://www.kaggle.com/datasets/darimaya/bank-part1): первая часть банка
+- [bank_part2](https://www.kaggle.com/datasets/darimaya/bank-part2): вторая часть банка
+- [bank_fix](https://www.kaggle.com/datasets/darimaya/bank-fix): исправление порядка срезов, заменяет совпадающие исследования
+- [lung_weights](https://www.kaggle.com/datasets/darimaya/lung-weights): веса обученных моделей
+- [e2e_gt](https://www.kaggle.com/datasets/darimaya/e2e-gt): эталон для сквозной проверки
 
 ## Что сделано автором
 
